@@ -236,14 +236,37 @@ png(
   res = 150
 )
 
+# Volcano plot
+
+volcano_data <- read.csv(
+  "results/DESeq2/DEG_tables/deseq2_results_with_symbols.csv"
+)
+
+volcano_data <- volcano_data[
+  !is.na(volcano_data$padj),
+]
+
+png(
+  "results/figures/DESeq2/volcano_plot.png",
+  width = 1400,
+  height = 1000,
+  res = 150
+)
+
 EnhancedVolcano(
-  res_filtered,
-  lab = res_filtered$SYMBOL,
+  volcano_data,
+  lab = volcano_data$SYMBOL,
   x = "log2FoldChange",
   y = "padj",
   pCutoff = 0.05,
   FCcutoff = 1,
-  title = "CoV2 vs Mock"
+  title = "CoV2 vs Mock",
+  subtitle = NULL,
+  caption = NULL,
+  pointSize = 2,
+  labSize = 4,
+  drawConnectors = TRUE,
+  max.overlaps = 20
 )
 
 dev.off()

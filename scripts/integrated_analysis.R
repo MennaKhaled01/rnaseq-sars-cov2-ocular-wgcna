@@ -27,10 +27,19 @@ write.csv(
   row.names = FALSE
 )
 
-# Summary
+# Summary_ranked
 
 cat(
   "Candidate genes:",
   nrow(candidate_genes),
   "\n"
+)
+candidate_genes <- candidate_genes[
+  order(candidate_genes$padj),
+]
+
+write.csv(
+  candidate_genes,
+  "results/tables/candidate_biomarkers_ranked.csv",
+  row.names = FALSE
 )
