@@ -1,0 +1,17 @@
+# Force language recognition
+*.R linguist-language=R
+*.r linguist-language=R
+*.sh linguist-language=Shell
+
+# Ignore generated reports
+*.html linguist-generated=true
+*.css linguist-generated=true
+*.js linguist-generated=true
+
+# Ignore output directories
+results/** linguist-generated=true
+figures/** linguist-generated=true
+docs/** linguist-generated=true
+
+# Ignore Quarto/R Markdown outputs
+_site/** linguist-generated=true
